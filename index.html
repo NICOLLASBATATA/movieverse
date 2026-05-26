@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MovieVerse</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="https://www.youtube.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header" id="appHeader">
+      <a class="brand" href="#home" aria-label="MovieVerse Home">
+        <span class="brand-mark">MV</span>
+        <span>MovieVerse</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <a class="nav-link" href="#home" data-route="home">Home</a>
+        <a class="nav-link" href="#categorias" data-route="categorias">Categorias</a>
+        <a class="nav-link" href="#favoritos" data-route="favoritos">Favoritos</a>
+      </nav>
+
+      <label class="search-shell" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m21 21-4.35-4.35m1.35-5.15a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar filmes" autocomplete="off" />
+      </label>
+    </header>
+
+    <main id="app" class="app-shell"></main>
+
+    <div class="trailer-modal" id="trailerModal" aria-hidden="true" role="dialog" aria-label="Trailer do filme">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-panel" aria-modal="true">
+        <button class="modal-close" type="button" data-close-modal aria-label="Fechar trailer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="movie-details" id="movieDetails"></div>
+        <iframe
+          id="trailerFrame"
+          title="Trailer"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        <div class="trailer-fallback" id="trailerFallback" hidden>
+          <h2>Trailer indisponível no player local</h2>
+          <p>O YouTube bloqueia alguns embeds quando o site é aberto direto como arquivo. Abra o trailer no YouTube ou rode o site por um servidor local.</p>
+          <a class="btn btn-primary" id="trailerFallbackLink" href="#" target="_blank" rel="noopener noreferrer">
+            Abrir no YouTube
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
